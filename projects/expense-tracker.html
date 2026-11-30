@@ -8,11 +8,11 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Personal Expense Tracker | David Ayande</title>
+    <title>Prism | David Ayande</title>
 
     <meta
         name="description"
-        content="A personal expense tracking web application built with Python and Flask by David Ayande."
+        content="A multi-user personal-finance web application built with Python, Flask and PostgreSQL by David Ayande."
     >
 
     <link rel="stylesheet" href="../css/style.css">
@@ -79,21 +79,22 @@
                 </p>
 
                 <h1>
-                    Personal Expense Tracker
+                    Prism
                 </h1>
 
                 <p class="project-intro">
-                    A web application for recording and managing
-                    personal expenses using Python, Flask and JSON.
+                    A multi-user personal-finance web application,
+                    built with Python, Flask and PostgreSQL, for
+                    recording, filtering and exporting expenses.
                 </p>
 
                 <div class="project-tags">
 
                     <span>Python</span>
                     <span>Flask</span>
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JSON</span>
+                    <span>PostgreSQL</span>
+                    <span>pytest</span>
+                    <span>Anthropic API</span>
 
                 </div>
 
@@ -123,18 +124,19 @@
                         </h2>
 
                         <p>
-                            The Personal Expense Tracker is a web
-                            application built to help users record
-                            and manage their expenses through a
-                            simple browser-based interface.
+                            Prism is a multi-user
+                            web application where people create an
+                            account, record their expenses and see where
+                            their money goes. Each user's data is private
+                            to their own account and stored in PostgreSQL.
                         </p>
 
                         <p>
-                            The project gave me practical experience
-                            building a web application with Python
-                            and Flask, connecting a frontend interface
-                            to backend application logic and working
-                            with JSON-based data.
+                            It started as a simple study project that
+                            saved data to JSON files. I rebuilt it into a
+                            production-style application with secure
+                            accounts, exact decimal money storage and a
+                            pytest suite of over 100 tests.
                         </p>
 
                     </div>
@@ -155,27 +157,37 @@
                         <ul class="project-list">
 
                             <li>
-                                Records personal expenses
+                                Multi-user accounts with email
+                                verification and password reset by
+                                one-time code
                             </li>
 
                             <li>
-                                Provides a web-based interface
-                                for interacting with expense data
+                                Add, edit and delete expenses with dates
+                                and categories, filter by month and
+                                category, and export to CSV
                             </li>
 
                             <li>
-                                Processes expense information
-                                through a Flask backend
+                                Admin dashboard with user statistics and
+                                an inbox for user feedback
                             </li>
 
                             <li>
-                                Works with JSON for data storage
-                                and handling
+                                CSRF protection, rate limiting on logins
+                                and codes, and exact decimal money
+                                storage
                             </li>
 
                             <li>
-                                Uses HTML and CSS for the user
-                                interface
+                                Landing-page quote generated with the
+                                Anthropic API, cached hourly with
+                                fallbacks
+                            </li>
+
+                            <li>
+                                Covered by a pytest suite of over 100
+                                tests
                             </li>
 
                         </ul>
@@ -199,9 +211,17 @@
 
                             <span>Python</span>
                             <span>Flask</span>
+                            <span>SQLAlchemy</span>
+                            <span>PostgreSQL</span>
+                            <span>Flask-WTF</span>
+                            <span>Flask-Limiter</span>
+                            <span>Brevo</span>
+                            <span>Anthropic API</span>
+                            <span>pytest</span>
+                            <span>Gunicorn</span>
+                            <span>Render</span>
                             <span>HTML</span>
                             <span>CSS</span>
-                            <span>JSON</span>
 
                         </div>
 
