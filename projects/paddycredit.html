@@ -94,7 +94,8 @@
                     <span>Python</span>
                     <span>Django</span>
                     <span>PostgreSQL</span>
-                    <span>SendGrid</span>
+                    <span>Supabase</span>
+                    <span>Brevo</span>
                     <span>Cloudinary</span>
                     <span>GitHub Actions</span>
 
@@ -137,19 +138,51 @@
                         <p>
                             Each loan moves through a full lifecycle, from
                             pending and approved to disbursed, partially
-                            repaid, repaid or defaulted. Interest, penalties
-                            and outstanding balances are calculated with
-                            exact decimal arithmetic, and borrowers who repay
-                            in full can borrow more next time.
+                            repaid, repaid, defaulted or cancelled. Interest,
+                            penalties and outstanding balances are calculated
+                            with exact decimal arithmetic, and borrowers who
+                            repay in full can borrow more next time.
                         </p>
 
                         <p>
                             The project gave me practical experience
                             designing a multi-app Django codebase, modelling
                             real financial workflows, securing user accounts,
-                            writing over 150 automated tests and running a
-                            production application on Render with a managed
-                            PostgreSQL database.
+                            writing over 330 automated tests and running a
+                            production application on Render with a
+                            PostgreSQL database hosted on Supabase.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Role -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            My Role
+                        </p>
+
+                        <h2>
+                            Co-founder and lead developer
+                        </h2>
+
+                        <p>
+                            As a co-founder, I help set the lending rules and
+                            decide which features get built. I also lead
+                            development, deploy and maintain the platform in
+                            production, and work as one of its
+                            admins, reviewing applications and confirming
+                            repayments for Learn2Earn fellows.
+                        </p>
+
+                        <p>
+                            Running it with real users has shaped the
+                            product: features such as duplicate-payment
+                            handling, account deactivation and a moved
+                            database came from problems I met in day-to-day
+                            operations.
                         </p>
 
                     </div>
@@ -181,20 +214,39 @@
                             </li>
 
                             <li>
-                                Borrowing limit that grows by 50% after each
-                                fully repaid loan, up to ₦100,000
+                                Borrowing limit that doubles after each fully
+                                repaid loan, up to ₦100,000, with returning
+                                borrowers choosing any amount up to their
+                                limit
+                            </li>
+
+                            <li>
+                                Special Borrower status that lets trusted
+                                fellows borrow up to ₦100,000 straight away
+                            </li>
+
+                            <li>
+                                Borrowers can cancel a pending application,
+                                with the reason passed on to the admin team
                             </li>
 
                             <li>
                                 Repayments submitted as receipt uploads and
                                 confirmed by an admin, with support for
-                                partial payments
+                                partial payments and recording the amount
+                                actually received
                             </li>
 
                             <li>
-                                Admin dashboard for reviewing applications,
-                                disbursing loans, confirming repayments and
-                                managing users, with a log of admin actions
+                                Tools for messy real-world payments: marking
+                                duplicate receipts and confirming a rejected
+                                repayment after all, with a required note
+                            </li>
+
+                            <li>
+                                Admin dashboard with overdue-loan, pending and
+                                rejected-repayment summaries, plus an activity
+                                log recording which admin took each action
                             </li>
 
                             <li>
@@ -204,14 +256,28 @@
                             </li>
 
                             <li>
-                                In-app notifications, email updates and a
-                                support thread between borrowers and admins
+                                In-app notifications, email updates, a support
+                                thread between borrowers and admins, and
+                                email to one borrower or all of them from
+                                the dashboard
+                            </li>
+
+                            <li>
+                                Account deactivation with a recorded reason,
+                                and duplicate-signup checks on NIN and
+                                Learn2Earn system number
                             </li>
 
                             <li>
                                 Protection against brute-force attacks,
-                                including login lockouts and hashed,
-                                rate-limited one-time codes
+                                including login lockouts, hashed,
+                                rate-limited one-time codes and email
+                                verification for staff logins
+                            </li>
+
+                            <li>
+                                Encrypted daily database backups run
+                                automatically with GitHub Actions
                             </li>
 
                         </ul>
@@ -236,7 +302,8 @@
                             <span>Python</span>
                             <span>Django</span>
                             <span>PostgreSQL</span>
-                            <span>SendGrid</span>
+                            <span>Supabase</span>
+                            <span>Brevo</span>
                             <span>Cloudinary</span>
                             <span>WhiteNoise</span>
                             <span>Gunicorn</span>
