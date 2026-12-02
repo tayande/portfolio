@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TournamentLab | David Ayande</title>
+
+    <meta
+        name="description"
+        content="A Python command-line esports league manager with fair round-robin scheduling and strict score validation, built by David Ayande and his partner."
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <nav class="navbar container">
+
+            <a href="../index.html" class="logo">
+                David<span>.</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="../index.html#about">
+                    About
+                </a>
+
+                <a href="../index.html#skills">
+                    Skills
+                </a>
+
+                <a href="../index.html#experience">
+                    Experience
+                </a>
+
+                <a href="../index.html#projects">
+                    Projects
+                </a>
+
+                <a href="../index.html#contact">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PROJECT HERO -->
+
+        <section class="project-hero section">
+
+            <div class="container">
+
+                <a
+                    href="../index.html#projects"
+                    class="back-link"
+                >
+                    ← Back to projects
+                </a>
+
+                <p class="section-label">
+                    Project 07
+                </p>
+
+                <h1>
+                    TournamentLab
+                </h1>
+
+                <p class="project-intro">
+                    A command-line esports league manager: register teams, generate a fair round-robin schedule, record scores and watch the league table update until a champion is crowned.
+                </p>
+
+                <div class="project-tags">
+
+                    <span>Python</span>
+                    <span>unittest</span>
+                    <span>JSON</span>
+                    <span>Team Project</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT CONTENT -->
+
+        <section class="section">
+
+            <div class="container project-layout">
+
+                <div class="project-main">
+
+                    <!-- Overview -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Overview
+                        </p>
+
+                        <h2>
+                            About the project
+                        </h2>
+
+                        <p>
+                            TournamentLab runs a small league for 4 to 8 teams. Its focus is fairness: a bad score can never corrupt the table, no pair of teams meets twice, and tied teams are always ranked the same predictable way.
+                        </p>
+
+                        <p>
+                            It uses the Python standard library only. Before writing code, my partner and I agreed a written data contract covering data shapes and ID formats, so our modules fitted together. The combined suite of 64 automated tests passes.
+                        </p>
+
+                    </div>
+
+
+                    <!-- My Role -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            My Role
+                        </p>
+
+                        <h2>
+                            Engineer B: results, standings and the menu
+                        </h2>
+
+                        <p>
+                            My partner, Onma Peace Oigoga, owned teams, fixtures and storage. I built score recording, the league table, the champion report and the command-line menu, and wrote the tests for results and standings.
+                        </p>
+
+                        <p>
+                            I also reviewed my partner's pull requests, requesting changes until her modules had tests, and checked our planning documents against the brief before we started.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Features -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Features
+                        </p>
+
+                        <h2>
+                            What it does
+                        </h2>
+
+                        <ul class="project-list">
+
+                            <li>
+                                Register 4 to 8 teams and generate a round-robin schedule
+                            </li>
+
+                            <li>
+                                Record a score for a pending fixture only, rejecting unknown fixtures, negative numbers, decimals, text and true/false values
+                            </li>
+
+                            <li>
+                                Every check runs before any data changes, so a rejected score leaves the season untouched
+                            </li>
+
+                            <li>
+                                League table ranked by points, then goal difference, then goals scored, then team name
+                            </li>
+
+                            <li>
+                                Table labelled “in progress” or “final”, with the champion shown once every fixture is played
+                            </li>
+
+                            <li>
+                                Save and load a season as JSON, with a bad file never overwriting the current data
+                            </li>
+
+                            <li>
+                                Demo mode that fills pending fixtures with seeded random scores on a copy, leaving real results untouched
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Technologies -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Technologies
+                        </p>
+
+                        <h2>
+                            Built with
+                        </h2>
+
+                        <div class="technology-list">
+
+                            <span>Python</span>
+                            <span>unittest</span>
+                            <span>JSON</span>
+                            <span>Git</span>
+                            <span>GitHub Issues</span>
+                            <span>Pull Requests</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SIDEBAR -->
+
+                <aside class="project-sidebar">
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Project Links
+                        </h3>
+
+                        <a
+                            href="https://github.com/onma77/Tournament-lab"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            View on GitHub
+                        </a>
+
+                    </div>
+
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Status
+                        </h3>
+
+                        <p>
+                            Completed
+                        </p>
+
+                    </div>
+
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Type
+                        </h3>
+
+                        <p>
+                            Team Command-Line Application
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT NAVIGATION -->
+
+        <section class="section project-navigation">
+
+            <div class="container">
+
+                <div class="project-nav-links">
+
+                    <a
+                        href="campusflow.html"
+                        class="next-project"
+                    >
+                        <span>Previous Project</span>
+
+                        <strong>
+                            ← CampusFlow
+                        </strong>
+                    </a>
+
+
+                    <a
+                        href="talent-nation-project-hub.html"
+                        class="next-project"
+                    >
+                        <span>Next Project</span>
+
+                        <strong>
+                            Talent Nation Project Hub →
+                        </strong>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <p>
+                © 2026 tayande. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
