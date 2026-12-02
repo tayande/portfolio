@@ -1657,3 +1657,93 @@ button {
         transition-duration: 0.01ms !important;
     }
 }
+
+/*
+   29. EXPERIENCE ENTRIES, EDUCATION LIST AND REFERENCES
+*/
+
+.timeline-item + .timeline-item {
+    margin-top: 60px;
+}
+
+.timeline-content p:not(.timeline-date) {
+    color: var(--text-2);
+
+    line-height: 1.8;
+
+    margin-bottom: 16px;
+}
+
+.timeline-list {
+    gap: 10px;
+
+    font-size: 0.95rem;
+
+    line-height: 1.75;
+}
+
+.timeline-link {
+    display: inline-block;
+
+    margin-top: 22px;
+}
+
+.education-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.education-card p:not(.education-date) {
+    color: var(--text-2);
+}
+
+.reference-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+
+    max-width: 800px;
+}
+
+.reference-card {
+    max-width: none;
+}
+
+.reference-note {
+    margin-top: 25px;
+
+    color: var(--text-2);
+
+    font-size: 0.95rem;
+}
+
+.reference-note a {
+    color: var(--accent);
+
+    margin-left: 6px;
+}
+
+/* With two skill columns, a last card on its own spans the full row */
+@media (max-width: 900px) {
+
+    .skills-grid > .skill-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .reference-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Space between a bullet list and a paragraph that follows it */
+.project-section .project-list + p {
+    margin-top: 26px;
+}
