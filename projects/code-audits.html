@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Code Audits | David Ayande</title>
+
+    <meta
+        name="description"
+        content="Security and code reviews by David Ayande of a FastAPI e-voting prototype and a Go period-tracking backend."
+    >
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <nav class="navbar container">
+
+            <a href="../index.html" class="logo">
+                David<span>.</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="../index.html#about">
+                    About
+                </a>
+
+                <a href="../index.html#skills">
+                    Skills
+                </a>
+
+                <a href="../index.html#experience">
+                    Experience
+                </a>
+
+                <a href="../index.html#projects">
+                    Projects
+                </a>
+
+                <a href="../index.html#contact">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PROJECT HERO -->
+
+        <section class="project-hero section">
+
+            <div class="container">
+
+                <a
+                    href="../index.html#projects"
+                    class="back-link"
+                >
+                    ← Back to projects
+                </a>
+
+                <p class="section-label">
+                    Project 09
+                </p>
+
+                <h1>
+                    Code Audits
+                </h1>
+
+                <p class="project-intro">
+                    Security and code reviews of two projects by other developers: a FastAPI e-voting prototype and a Go period-tracking backend.
+                </p>
+
+                <div class="project-tags">
+
+                    <span>Python</span>
+                    <span>FastAPI</span>
+                    <span>Go</span>
+                    <span>Security Review</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT CONTENT -->
+
+        <section class="section">
+
+            <div class="container project-layout">
+
+                <div class="project-main">
+
+                    <!-- Overview -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Overview
+                        </p>
+
+                        <h2>
+                            About the audits
+                        </h2>
+
+                        <p>
+                            I joined two projects as a collaborator to review the code, find what was broken or unsafe, and report it clearly to the owners. In both, I ran the code and tested each finding against the running app instead of only reading it.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Audit 1 -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Audit 1
+                        </p>
+
+                        <h2>
+                            E-voting prototype (FastAPI)
+                        </h2>
+
+                        <p>
+                            A prototype online voting system for Nigerian elections, meant to verify each voter with their NIN and VIN, a one-time code and a face check. What I found:
+                        </p>
+
+                        <ul class="project-list">
+
+                            <li>
+                                Anyone could register and vote with made-up IDs: I cast 20 fake votes in a loop and all of them were counted
+                            </li>
+
+                            <li>
+                                The one-time code check accepted any code, including 000000
+                            </li>
+
+                            <li>
+                                The face check reported a match for data that was not even an image
+                            </li>
+
+                            <li>
+                                Admin pages had no login, and ballot secrecy was broken
+                            </li>
+
+                            <li>
+                                The newer, safer version of the app crashed on startup, so only the weakest version could run
+                            </li>
+
+                        </ul>
+
+                        <p>
+                            I pushed the first batch of fixes, one file per commit: database errors in the sign-in module, a missing function, a date bug in the rate limiter and a tally limited to a single party. I also shrank the repository from 150 MB to 148 KB by removing a committed virtual environment from its history with git-filter-repo, then checked that a fresh clone still ran.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Audit 2 -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Audit 2
+                        </p>
+
+                        <h2>
+                            Period-tracking backend (Go)
+                        </h2>
+
+                        <p>
+                            The Go backend of ONMA Cycle, a period-tracking app. I built it, tested every endpoint including edge cases, and ran Go's race detector under concurrent requests. What I found:
+                        </p>
+
+                        <ul class="project-list">
+
+                            <li>
+                                All data lived in memory and disappeared on every restart
+                            </li>
+
+                            <li>
+                                Logging the same start date twice broke the cycle, prediction and ovulation endpoints
+                            </li>
+
+                            <li>
+                                The secret that signs login tokens was hard-coded in the source
+                            </li>
+
+                            <li>
+                                Input validation and CORS support were missing, and errors returned the wrong HTTP status codes
+                            </li>
+
+                            <li>
+                                There was no way to edit or delete an entry
+                            </li>
+
+                        </ul>
+
+                        <p>
+                            I also advised presenting the planned AI feature as an AI health assistant that refers users to real care, rather than as an “AI gynaecologist”.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Technologies -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Technologies
+                        </p>
+
+                        <h2>
+                            Built with
+                        </h2>
+
+                        <div class="technology-list">
+
+                            <span>Python</span>
+                            <span>FastAPI</span>
+                            <span>SQLite</span>
+                            <span>Go</span>
+                            <span>git-filter-repo</span>
+                            <span>Thunder Client</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SIDEBAR -->
+
+                <aside class="project-sidebar">
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Project Links
+                        </h3>
+
+                        <a
+                            href="https://github.com/antenyijoseph20-glitch/evoting"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            E-voting on GitHub
+                        </a>
+
+                        <a
+                            href="https://github.com/onma77/period-tracker-app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            ONMA Cycle on GitHub
+                        </a>
+
+                    </div>
+
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Status
+                        </h3>
+
+                        <p>
+                            Completed
+                        </p>
+
+                    </div>
+
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Type
+                        </h3>
+
+                        <p>
+                            Code Review &amp; Security Audit
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT NAVIGATION -->
+
+        <section class="section project-navigation">
+
+            <div class="container">
+
+                <div class="project-nav-links">
+
+                    <a
+                        href="talent-nation-project-hub.html"
+                        class="next-project"
+                    >
+                        <span>Previous Project</span>
+
+                        <strong>
+                            ← Talent Nation Project Hub
+                        </strong>
+                    </a>
+
+
+                    <a
+                        href="study-tracker.html"
+                        class="next-project"
+                    >
+                        <span>Next Project</span>
+
+                        <strong>
+                            Study Tracker →
+                        </strong>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <p>
+                © 2026 tayande. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
