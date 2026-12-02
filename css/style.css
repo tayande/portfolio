@@ -1747,3 +1747,14 @@ button {
 .project-section .project-list + p {
     margin-top: 26px;
 }
+
+
+/* Note under live links on free-plan hosting */
+.link-note {
+    margin-top: 14px;
+
+    color: var(--text-3);
+
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
