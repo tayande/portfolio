@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PaySplit | David Ayande</title>
+
+    <meta
+        name="description"
+        content="A Django app by David Ayande that splits a salary automatically into savings wallets and bank beneficiaries, with a double-entry ledger, identity checks and 331 automated tests."
+    >
+
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <nav class="navbar container">
+
+            <a href="../index.html" class="logo">
+                David<span>.</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="../index.html#about">
+                    About
+                </a>
+
+                <a href="../index.html#skills">
+                    Skills
+                </a>
+
+                <a href="../index.html#experience">
+                    Experience
+                </a>
+
+                <a href="../index.html#projects">
+                    Projects
+                </a>
+
+                <a href="../index.html#contact">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PROJECT HERO -->
+
+        <section class="project-hero section">
+
+            <div class="container">
+
+                <a
+                    href="../index.html#projects"
+                    class="back-link"
+                >
+                    ← Back to projects
+                </a>
+
+                <p class="section-label">
+                    Project 02
+                </p>
+
+                <h1>
+                    PaySplit
+                </h1>
+
+                <p class="project-intro">
+                    A Django app that splits a salary automatically. Each user
+                    gets a dedicated salary account, and incoming pay goes out
+                    by their own rules to savings wallets and bank
+                    beneficiaries.
+                </p>
+
+                <div class="project-tags">
+
+                    <span>Python</span>
+                    <span>Django</span>
+                    <span>PostgreSQL</span>
+                    <span>HePaid</span>
+                    <span>Dojah</span>
+                    <span>GitHub Actions</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT CONTENT -->
+
+        <section class="section">
+
+            <div class="container project-layout">
+
+                <div class="project-main">
+
+                    <!-- Overview -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Overview
+                        </p>
+
+                        <h2>
+                            About the project
+                        </h2>
+
+                        <p>
+                            PaySplit splits a salary automatically. Each user gets a dedicated salary account, a virtual bank account their employer pays into. When the salary arrives, PaySplit pays it out by the user's own rules: into savings wallets inside PaySplit, and to beneficiaries at any Nigerian bank.
+                        </p>
+
+                        <p>
+                            I built it in one week for the Talent Nation Full Stack assessment, from a product requirements document, a scope document and Figma designs. It runs in sandbox mode, so no real money moves, and the whole flow can be tried safely.
+                        </p>
+
+                        <p>
+                            The project has 331 automated tests and was delivered through 27 merged pull requests.
+                        </p>
+
+                    </div>
+
+
+                    <!-- My Role -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            My Role
+                        </p>
+
+                        <h2>
+                            Built issue by issue
+                        </h2>
+
+                        <p>
+                            I planned the work as GitHub issues and built each one on its own branch, merged through a pull request that closed its issue. The main branch is protected, and GitHub Actions runs the full test suite and checks for missing database migrations on every pull request.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Features -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Features
+                        </p>
+
+                        <h2>
+                            What it does
+                        </h2>
+
+                        <ul class="project-list">
+
+                            <li>
+                                Sign-up with email verification, then an identity check (BVN or NIN, plus a selfie for liveness and face match) before any money feature unlocks
+                            </li>
+
+                            <li>
+                                A dedicated salary account that opens once the identity check is approved
+                            </li>
+
+                            <li>
+                                Savings wallets with optional targets, and bank beneficiaries whose account name is checked with the bank before saving
+                            </li>
+
+                            <li>
+                                Split rules as a fixed amount or a percentage, run in priority order when a salary arrives, or by hand with Run Now
+                            </li>
+
+                            <li>
+                                Every transaction with filters, a receipt each, and CSV and PDF statements
+                            </li>
+
+                            <li>
+                                In-app and email notifications for splits, failed payouts, new sign-ins and password changes, plus a monthly summary
+                            </li>
+
+                            <li>
+                                Profile and settings with a profile photo, data export as JSON and account closing
+                            </li>
+
+                            <li>
+                                A staff area with totals, success metrics, users and their identity status, salary transactions, alerts and the audit log
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Engineering -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Engineering
+                        </p>
+
+                        <h2>
+                            How the money stays correct
+                        </h2>
+
+                        <ul class="project-list">
+
+                            <li>
+                                Every amount is a whole number of kobo; floats are never used, and percentages round down so a split never exceeds the salary
+                            </li>
+
+                            <li>
+                                A double-entry ledger: every movement is one transaction whose entries add up to zero, and balances are always worked out from the entries
+                            </li>
+
+                            <li>
+                                Each salary is recorded once and split once, and each payout has a fixed reference, so a retry can never pay a beneficiary twice
+                            </li>
+
+                            <li>
+                                A rule is paid in full or skipped with its reason, and later, smaller rules still run
+                            </li>
+
+                            <li>
+                                Payouts wait in a “payouts in transit” account until the bank confirms, and a failed payout returns to the salary account
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Security &amp; Reliability -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Security &amp; Reliability
+                        </p>
+
+                        <h2>
+                            Built to be trusted
+                        </h2>
+
+                        <ul class="project-list">
+
+                            <li>
+                                Every query is scoped to the signed-in user, and staff and customer areas are kept apart
+                            </li>
+
+                            <li>
+                                Login lockouts and rate limits on sign-up, password reset, identity checks and account-name lookups
+                            </li>
+
+                            <li>
+                                ID and account numbers masked on screen and in logs, with secrets kept only in environment variables
+                            </li>
+
+                            <li>
+                                An audit log of sign-ins, rule changes, payouts and staff actions
+                            </li>
+
+                            <li>
+                                Structured JSON logs with a request ID, Sentry error tracking and a health check for Render
+                            </li>
+
+                            <li>
+                                An hourly GitHub Actions job that reconciles every salary account, checks pending payouts and raises alerts for staff
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Decisions -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Decisions
+                        </p>
+
+                        <h2>
+                            Trade-offs I made
+                        </h2>
+
+                        <ul class="project-list">
+
+                            <li>
+                                HePaid for salary accounts and bank transfers, and Dojah for identity checks, both in sandbox mode with test data
+                            </li>
+
+                            <li>
+                                Webhooks are built and verified, but only the gateway account owner can register them, so PaySplit reconciles by asking HePaid directly every hour and on demand
+                            </li>
+
+                            <li>
+                                Email goes through Brevo's HTTPS API, because Render's free plan blocks outgoing SMTP
+                            </li>
+
+                            <li>
+                                Profile photos are stored on Cloudinary, because Render's free disk is wiped on every deploy
+                            </li>
+
+                            <li>
+                                The hourly jobs run from GitHub Actions, because Render's free plan has no cron jobs
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Technologies -->
+
+                    <div class="project-section">
+
+                        <p class="section-label">
+                            Technologies
+                        </p>
+
+                        <h2>
+                            Built with
+                        </h2>
+
+                        <div class="technology-list">
+
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>PostgreSQL</span>
+                            <span>Neon</span>
+                            <span>HePaid</span>
+                            <span>Dojah</span>
+                            <span>Brevo</span>
+                            <span>Cloudinary</span>
+                            <span>Sentry</span>
+                            <span>ReportLab</span>
+                            <span>WhiteNoise</span>
+                            <span>Gunicorn</span>
+                            <span>GitHub Actions</span>
+                            <span>Render</span>
+                            <span>OpenAPI</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SIDEBAR -->
+
+                <aside class="project-sidebar">
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Project Links
+                        </h3>
+
+                        <a
+                            href="https://paysplit-fv4p.onrender.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            View Live Site
+                        </a>
+
+                        <a
+                            href="https://paysplit-fv4p.onrender.com/api/docs/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            API Docs
+                        </a>
+
+                        <a
+                            href="https://docs.google.com/videos/d/1eztxARB7I2lbEIH0aAvnZXBp8tsUA3lZPiObZ5DhkVM/play?usp=sharing"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            Demo Video
+                        </a>
+
+                        <a
+                            href="https://github.com/tayande/paysplit"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            View on GitHub
+                        </a>
+
+                        <p class="link-note">
+                            Hosted on Render's free plan, so the live site
+                            can take up to a minute to wake up on a first
+                            visit. Everything runs in sandbox mode: no real
+                            money moves.
+                        </p>
+
+                    </div>
+
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Status
+                        </h3>
+
+                        <p>
+                            Completed
+                        </p>
+
+                    </div>
+
+
+                    <div class="project-info-card">
+
+                        <h3>
+                            Type
+                        </h3>
+
+                        <p>
+                            Full-Stack Fintech Application
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT NAVIGATION -->
+
+        <section class="section project-navigation">
+
+            <div class="container">
+
+                <div class="project-nav-links">
+
+                    <a
+                        href="paddycredit.html"
+                        class="next-project"
+                    >
+                        <span>Previous Project</span>
+
+                        <strong>
+                            ← PaddyCredit
+                        </strong>
+                    </a>
+
+
+                    <a
+                        href="expense-tracker.html"
+                        class="next-project"
+                    >
+                        <span>Next Project</span>
+
+                        <strong>
+                            Prism →
+                        </strong>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <p>
+                © 2026 Terngu David Ayande. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

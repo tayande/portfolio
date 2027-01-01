@@ -7,7 +7,7 @@ The personal software engineering portfolio of Terngu David Ayande, full-stack e
 ## What's inside
 
 - **Home page** (`index.html`): about, skills, experience, selected projects, education, references and contact.
-- **Project pages** (`projects/`): one page per project, including PaddyCredit, Prism, the Talent Nation Project Hub, CampusFlow, TournamentLab, Code Audits and my Go projects.
+- **Project pages** (`projects/`): one page per project, including PaddyCredit, PaySplit, Prism, the Talent Nation Project Hub, CampusFlow, TournamentLab, Code Audits and my Go projects.
 - **CV** (`assets/Terngu-David-Ayande-CV.pdf`): a web copy of my CV, available to download from the site.
 
 ## Built with
